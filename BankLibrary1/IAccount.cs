@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using DZ_10.Model;
 
-namespace DZ_10.Interfaces
+
+namespace BankLibrary
 {
-    internal interface IAccount
+    public interface IAccount
     {
         string AccountNumber { get; }
         decimal Balance { get; }

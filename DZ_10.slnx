@@ -2,5 +2,6 @@
   <Folder Name="/Элементы решения/">
     <File Path=".gitignore" />
   </Folder>
+  <Project Path="BankLibrary1/BankLibrary.csproj" />
   <Project Path="DZ_10/DZ_10.csproj" />
 </Solution>

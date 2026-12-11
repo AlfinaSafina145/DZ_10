@@ -1,14 +1,12 @@
-﻿using DZ_10.Interfaces;
-using DZ_10.Model;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 
 
-namespace DZ_10.Classes
+namespace BankLibrary
 {
-    internal class AccountFactory
+    public class AccountFactory
     {
         private Hashtable accounts = new Hashtable();
 

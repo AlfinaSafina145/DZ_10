@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DZ_10.Model
+namespace BankLibrary
 {
-    internal enum AccountType
+    public enum AccountType
     {
         Current,
         Savings

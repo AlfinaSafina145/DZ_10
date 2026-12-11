@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DZ_10.Model
+namespace BankLibrary
 {
-    internal class BankTransaction
+    public class BankTransaction
     {
         private readonly DateTime transactionDate;
         private readonly decimal amount;

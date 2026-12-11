@@ -1,7 +1,5 @@
 ﻿using System;
-using DZ_10.Classes;
-using DZ_10.Interfaces;
-using DZ_10.Model;
+using BankLibrary;
 
 namespace DZ_10
 {
