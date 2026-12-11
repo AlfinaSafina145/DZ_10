@@ -1,6 +1,5 @@
 ﻿using System;
-using DZ_10.Classes;
-using DZ_10.Model;
+using Buildings;
 
 namespace BuildingApp
 {

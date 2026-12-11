@@ -1,9 +1,8 @@
-﻿using DZ_10.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace DZ_10.Classes
+namespace Buildings
 {
     public class Creator
     {

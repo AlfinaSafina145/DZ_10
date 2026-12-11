@@ -2,5 +2,6 @@
   <Folder Name="/Элементы решения/">
     <File Path=".gitignore" />
   </Folder>
+  <Project Path="BuildingLibrary/BuildingLibrary.csproj" Id="630a9711-fb6e-4410-9644-4676b77268f8" />
   <Project Path="DZ_10/DZ_10.csproj" />
 </Solution>

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DZ_10.Model
+namespace Buildings
 {
     public class Building
     {
