@@ -1,43 +1,37 @@
 ﻿using System;
 using DZ_10.Classes;
-using DZ_10.Interfaces;
 using DZ_10.Model;
 
-namespace DZ_10
+namespace BuildingApp
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
-            AccountFactory factory = new AccountFactory();
+            Console.WriteLine("Создаем первое здание:");
+            Building house1 = Creator.CreateBuild(30.0, 10, 120, 2);
+            house1.PrintInfo();
 
-            string number1 = factory.CreateAccount(1000m, AccountType.Savings);
-            string number2 = factory.CreateAccount(500m);
+            Console.WriteLine("\nСоздаем второе здание (перегрузка с параметрами):");
+            Building house2 = Creator.CreateBuild(15.5, 5, 40, 1);
+            house2.PrintInfo();
 
-            IAccount acc1 = factory.GetAccount(number1);
-            IAccount acc2 = factory.GetAccount(number2);
+            Console.WriteLine("\nСоздаем третье здание (перегрузка без параметров):");
+            Building house3 = Creator.CreateBuild();
+            house3.PrintInfo();
 
-            acc1.PrintInfo();
+            Console.WriteLine("\nВсе здания в фабрике:");
+            foreach (Building b in Creator.GetAllBuilds())
+                Console.WriteLine($"Здание №{b.BuildingNumber}: {b.Floors} этажей, {b.ApartmentsTotal} квартир");
 
-            Console.WriteLine("\n--- Совершаем операции ---");
-            acc1.Deposit(500m);
-            acc1.Withdraw(200m);
-            acc1.Transfer(acc2, 300m);
+            int numberToRemove = house2.BuildingNumber;
+            Console.WriteLine($"\nУдаляем здание №{numberToRemove}: {Creator.RemoveBuild(numberToRemove)}");
 
-            acc1.PrintInfo();
-            acc2.PrintInfo();
-
-            acc1.PrintHistory();
-
-            Console.WriteLine("\n--- Закрываем счет ---");
-            factory.CloseAccount(number1);
-
-            // Счета больше нет в фабрике — вернется null
-            IAccount closed = factory.GetAccount(number1);
-            if (closed == null)
-            {
-                Console.WriteLine("Счет закрыт, объекта больше нет в хранилище.");
-            }
+            Building found = Creator.GetBuild(numberToRemove);
+            if (found == null)
+                Console.WriteLine($"Попытка получить здание №{numberToRemove}: не найдено");
+            else
+                Console.WriteLine($"Попытка получить здание №{numberToRemove}: найдено здание №{found.BuildingNumber}");
         }
     }
 }
