@@ -7,6 +7,20 @@ namespace DZ_10
 {
     internal class Program
     {
+        static int CompareByTitle(Book a, Book b)
+        {
+            return string.Compare(a.Title, b.Title);
+        }
+
+        static int CompareByAuthor(Book a, Book b)
+        {
+            return string.Compare(a.Author, b.Author);
+        }
+
+        static int CompareByPublisher(Book a, Book b)
+        {
+            return string.Compare(a.Publisher, b.Publisher);
+        }
         static void Main(string[] args)
         {
             AccountFactory factory = new AccountFactory();
@@ -54,6 +68,29 @@ namespace DZ_10
             Console.WriteLine($"c1 == c2: {c1 == c2}");           // False
             Console.WriteLine($"c1.Equals(c3): {c1.Equals(c3)}"); // True
 
+
+            Console.WriteLine("\n--- Домашнее задание 12.2: делегаты и сортировка книг ---");
+
+            BookContainer container = new BookContainer(5);
+            container.Add(new Book("Война и мир", "Толстой", "Просвещение"));
+            container.Add(new Book("Преступление и наказание", "Достоевский", "АСТ"));
+            container.Add(new Book("Мастер и Маргарита", "Булгаков", "Эксмо"));
+            container.Add(new Book("Евгений Онегин", "Пушкин", "Наука"));
+
+            container.Print("Исходный порядок");
+
+            BookComparison byTitle = new BookComparison(CompareByTitle);
+            BookComparison byAuthor = new BookComparison(CompareByAuthor);
+            BookComparison byPublisher = new BookComparison(CompareByPublisher);
+
+            container.Sort(byTitle);
+            container.Print("Сортировка по названию");
+
+            container.Sort(byAuthor);
+            container.Print("Сортировка по автору");
+
+            container.Sort(byPublisher);
+            container.Print("Сортировка по издательству");
 
         }
     }
