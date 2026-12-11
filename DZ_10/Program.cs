@@ -21,6 +21,77 @@ namespace DZ_10
         {
             return string.Compare(a.Publisher, b.Publisher);
         }
+
+        // Для проекта
+
+        static HashSet<string> GetRecentParticipants(string eventsFile)
+        {
+            var recent = new HashSet<string>();
+            if (!File.Exists(eventsFile)) return recent;
+
+            var events = new List<List<(string Name, string Group)>>();
+            foreach (string line in File.ReadAllLines(eventsFile))
+            {
+                if (line.Trim() == "") continue;
+                if (char.IsDigit(line.Trim()[0]))
+                {
+                    events.Add(new List<(string, string)>()); // началось новое мероприятие
+                }
+                else
+                {
+                    string[] parts = line.Split(';');
+                    events[events.Count - 1].Add((parts[0].Trim(), parts[1].Trim()));
+                }
+            }
+
+            // Собираем имена участников последних трёх мероприятий
+            int start = Math.Max(0, events.Count - 3);
+            for (int i = start; i < events.Count; i++)
+            {
+                foreach (var p in events[i])
+                {
+                    recent.Add(p.Name);
+                }
+            }
+            return recent;
+        }
+
+        // Розыгрыш с весами: не участвовавший в последних трёх — шанс втрое выше
+        static List<(string Name, string Group)> DrawLots(
+            List<(string Name, string Group)> candidates,
+            int howMany,
+            HashSet<string> recent)
+        {
+            var rnd = new Random();
+            var pool = new List<(string Name, string Group)>(candidates);
+            var chosen = new List<(string, string)>();
+
+            while (chosen.Count < howMany && pool.Count > 0)
+            {
+                // вес 1 — участвовал недавно, вес 3 — давно не участвовал
+                int[] weights = new int[pool.Count];
+                int total = 0;
+                for (int i = 0; i < pool.Count; i++)
+                {
+                    weights[i] = recent.Contains(pool[i].Name) ? 1 : 3;
+                    total += weights[i];
+                }
+
+                int roll = rnd.Next(total); // случайное число от 0 до total-1
+                int index = 0;
+                for (; index < pool.Count; index++)
+                {
+                    roll -= weights[index];
+                    if (roll < 0) break;
+                }
+
+                chosen.Add(pool[index]);
+                pool.RemoveAt(index); // выбранного убираем, чтобы не вытянули дважды
+            }
+            return chosen;
+        }
+
+
         static void Main(string[] args)
         {
             AccountFactory factory = new AccountFactory();
@@ -92,6 +163,78 @@ namespace DZ_10
             container.Sort(byPublisher);
             container.Print("Сортировка по издательству");
 
+
+
+
+            // ПРОЕКТ
+
+            Console.WriteLine("\n--- Проект: розыгрыш участников мероприятия ---");
+
+            string studentsFile = "students.txt"; // кто есть и в какой группе
+            string eventsFile = "events.txt";     // история всех мероприятий
+
+            if (!File.Exists(studentsFile))
+            {
+                Console.WriteLine($"Файл {studentsFile} не найден!");
+                return;
+            }
+
+            // 1. Читаем студентов из файла
+            List<(string Name, string Group)> students = new List<(string, string)>();
+            foreach (string line in File.ReadAllLines(studentsFile))
+            {
+                if (line.Trim() == "") continue; // пустые строки пропускаем
+                string[] parts = line.Split(';');
+                students.Add((parts[0].Trim(), parts[1].Trim()));
+            }
+            Console.WriteLine($"Загружено студентов: {students.Count}");
+
+            // 2. Группы: их должно быть минимум две
+            var groupNames = students.Select(s => s.Group).Distinct().ToList();
+            Console.WriteLine("Группы: " + string.Join(", ", groupNames));
+            if (groupNames.Count < 2)
+            {
+                Console.WriteLine("В файле меньше двух групп — розыгрыш невозможен!");
+                return;
+            }
+
+            // 3. Пользователь создаёт мероприятие
+            Console.Write("Название мероприятия: ");
+            string eventName = Console.ReadLine();
+            Console.Write("Дата розыгрыша (дд.мм.гггг): ");
+            string date = Console.ReadLine();
+            Console.Write("Сколько человек нужно от каждой группы: ");
+            int perGroup = int.Parse(Console.ReadLine());
+
+            // 4. Кто участвовал в последних трёх мероприятиях
+            HashSet<string> recent = GetRecentParticipants(eventsFile);
+
+            // 5. Розыгрыш: по каждой группе отдельно
+            List<(string Name, string Group)> winners = new List<(string, string)>();
+            foreach (string g in groupNames)
+            {
+                var candidates = students.Where(s => s.Group == g).ToList();
+                if (candidates.Count < perGroup)
+                {
+                    Console.WriteLine($"В группе {g} всего {candidates.Count} человек — берём всех.");
+                }
+                winners.AddRange(DrawLots(candidates, perGroup, recent));
+            }
+
+            Console.WriteLine("\nВыбраны участники:");
+            foreach (var w in winners)
+            {
+                Console.WriteLine($"{w.Name} ({w.Group})");
+            }
+
+            // 6. Дописываем мероприятие и участников в файл (при первом запуске он создаётся)
+            List<string> output = new List<string> { $"{date}; {eventName}" };
+            foreach (var w in winners)
+            {
+                output.Add($"{w.Name}; {w.Group}");
+            }
+            File.AppendAllLines(eventsFile, output);
+            Console.WriteLine($"\nМероприятие записано в файл {eventsFile}");
         }
     }
 }
