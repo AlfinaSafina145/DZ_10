@@ -38,6 +38,23 @@ namespace DZ_10
             {
                 Console.WriteLine("Счет закрыт, объекта больше нет в хранилище.");
             }
+
+            Console.WriteLine("\n Домашнее задание 12.1: комплексные числа");
+
+            Complex c1 = new Complex(3, 4);
+            Complex c2 = new Complex(1, -2);
+            Complex c3 = new Complex(3, 4);
+
+            Console.WriteLine($"c1 = {c1}");
+            Console.WriteLine($"c2 = {c2}");
+            Console.WriteLine($"c1 + c2 = {c1 + c2}");            // 4 + 2i
+            Console.WriteLine($"c1 - c2 = {c1 - c2}");            // 2 + 6i
+            Console.WriteLine($"c1 * c2 = {c1 * c2}");            // 11 - 2i
+            Console.WriteLine($"c1 == c3: {c1 == c3}");           // True
+            Console.WriteLine($"c1 == c2: {c1 == c2}");           // False
+            Console.WriteLine($"c1.Equals(c3): {c1.Equals(c3)}"); // True
+
+
         }
     }
 }
