@@ -167,5 +167,38 @@ namespace DZ_10.Classes
             File.WriteAllLines(fileName, lines);
             Console.WriteLine($"\n[Dispose] История по счету {account_number} сохранена в файл {fileName}");
         }
+
+        //  Упражнение 12.1
+        public static bool operator ==(BankAccount left, BankAccount right)
+        {
+            if (ReferenceEquals(left, right)) return true;
+            if (left is null || right is null) return false;
+            return left.AccountNumber == right.AccountNumber;
+        }
+
+        public static bool operator !=(BankAccount left, BankAccount right)
+        {
+            return !(left == right);
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is BankAccount other)
+                return this == other;
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return AccountNumber.GetHashCode();
+        }
+
+        public override string ToString()
+        {
+            return $"[Счет {AccountNumber}] Баланс: {Balance} руб. | Тип: {Type}";
+        }
+
+
+
     }
 }

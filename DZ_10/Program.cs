@@ -38,6 +38,26 @@ namespace DZ_10
             {
                 Console.WriteLine("Счет закрыт, объекта больше нет в хранилище.");
             }
+
+            Console.WriteLine("\n--- Проверка ==, !=, Equals, ToString ---");
+
+            // Берём существующий счет number2 из фабрики
+            BankAccount b1 = (BankAccount)factory.GetAccount(number2);
+            BankAccount b2 = b1;
+
+            Console.WriteLine(b1);
+            Console.WriteLine($"b1 == b2: {b1 == b2}");
+            Console.WriteLine($"b1.Equals(b2): {b1.Equals(b2)}");
+
+            // Третий счет с другим номером
+            string number3 = factory.CreateAccount(777m, AccountType.Savings);
+            BankAccount b3 = (BankAccount)factory.GetAccount(number3);
+
+            Console.WriteLine($"b1 == b3: {b1 == b3}");
+            Console.WriteLine($"b1 != b3: {b1 != b3}");
+            Console.WriteLine(b3);
+
+
         }
     }
 }
