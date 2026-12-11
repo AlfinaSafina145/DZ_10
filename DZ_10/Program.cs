@@ -166,7 +166,7 @@ namespace DZ_10
 
 
 
-            // ПРОЕКТ
+            // ПРОЕКТ 1
 
             Console.WriteLine("\n--- Проект: розыгрыш участников мероприятия ---");
 
@@ -235,6 +235,51 @@ namespace DZ_10
             }
             File.AppendAllLines(eventsFile, output);
             Console.WriteLine($"\nМероприятие записано в файл {eventsFile}");
+
+
+
+            // ПРОЕКТ 2
+
+            Console.WriteLine("\n--- Задача 2: слежение за событиями по увлечениям ---");
+
+            List<Person> people = new List<Person>
+            {
+                new Person("Анна", "сериал", "Ура! Новой серии не дождусь — устраиваю вечер с пледом и чаем!"),
+                new Person("Борис", "концерт", "Есть! Срываюсь за билетами, пока не раскупили!"),
+                new Person("Вера", "премьера фильма", "Иду в кинотеатр в первый же день, и точка!"),
+                new Person("Глеб", "матч", "Сегодня только финал, всё остальное — до ночи!")
+            };
+
+            Console.WriteLine("Наши персонажи:");
+            foreach (Person p in people)
+            {
+                Console.WriteLine(p);
+            }
+
+            Console.WriteLine("\nВведите событие (или нажмите Enter, чтобы выйти):");
+            string @event = Console.ReadLine().Trim().ToLower(); 
+
+            if (@event == "")
+            {
+                Console.WriteLine("Выход из слежения.");
+                return;
+            }
+
+            bool found = false;
+            foreach (Person p in people)
+            {
+                if (@event.Contains(p.Hobby.ToLower()))
+                {
+                    found = true;
+                    Console.WriteLine($"\nСобытие совпало с увлечением {p.Name}!");
+                    Console.WriteLine($"{p.Name}: \"{p.Reaction}\"");
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("Никто не заинтересовался этим событием. Обычный день.");
+            }
         }
     }
 }
